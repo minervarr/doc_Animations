@@ -1,0 +1,9 @@
+\documentclass{article}
+\begin{document}
+\section*{Fibonacci / Manim videos}
+\textbf{Setup:} \texttt{uv sync} (Python 3.12, Manim Community Edition, Cairo CPU renderer).\\
+\textbf{Preview:} \texttt{uv run manim -ql scenes/fibonacci.py FibonacciSpiral}.\\
+\textbf{Final 1080p60:} \texttt{./render.sh h scenes/fibonacci.py FibonacciSpiral}; use \texttt{k} for 4K.\\
+\textbf{New variants:} subclass \texttt{FibonacciSpiral} and override \texttt{terms}, \texttt{palette}, \texttt{spiral\_color}, \texttt{square\_time}, \texttt{title\_text}.\\
+\textbf{GPU:} not used; the Cairo renderer runs on CPU, so nouveau is irrelevant.
+\end{document}

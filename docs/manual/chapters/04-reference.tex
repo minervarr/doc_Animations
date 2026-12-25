@@ -1,0 +1,29 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Reference}\label{ch:reference}
+\section{Parameters of \texttt{FibonacciSpiral}}
+\begin{apatable}{Class Attributes That Customize the Scene}{tab:params}
+  \begin{tabular}{@{}lll@{}}\toprule \stubhead{Attribute} & Default & Meaning \\ \midrule
+    \texttt{terms} & 10 & Number of Fibonacci numbers shown \\
+    \texttt{palette} & seven Manim colors & Fill colors, used in turn \\
+    \texttt{spiral\_color} & \texttt{GOLD} & Color of the arcs \\
+    \texttt{square\_time} & 0.9 & Seconds to add each square; the arc takes 80\% of it \\
+    \texttt{title\_text} & ``The Fibonacci Spiral'' & Opening title \\
+    \texttt{background} & \texttt{\#0b0f19} & Background color \\ \bottomrule
+  \end{tabular}
+  \tablenote{Defined in \texttt{scenes/fibonacci.py}.}
+\end{apatable}
+
+\section{Scenes}
+\begin{description}
+  \item[\texttt{FibonacciSpiral}] The full scene with the defaults of Table~\ref{tab:params}.
+  \item[\texttt{FibonacciShort}] Example variant: 8 terms, 0.5 seconds per square, teal arcs, title ``Golden Spiral''.
+\end{description}
+
+\section{\texttt{render.sh}}
+\begin{verbatim}
+./render.sh [l|m|h|k] scene_file SceneA [SceneB ...]
+\end{verbatim}
+Requires the quality and the scene file; the remaining arguments are scene class names.
+
+\section{Manim Quality Flags}
+\texttt{-ql}, \texttt{-qm}, \texttt{-qh}, and \texttt{-qk} correspond to the letters \texttt{l}, \texttt{m}, \texttt{h}, \texttt{k} above; see the Manim documentation \parencite{manim} for the other options.

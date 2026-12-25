@@ -1,0 +1,10 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Building and Testing}\label{ch:development}
+There is no program to build and there are no automated tests; the check is to render the scene at low quality and look at it. A quick syntax check that does not need Manim installed:
+\begin{verbatim}
+python -m py_compile educationEnglish/scenes/fibonacci.py
+\end{verbatim}
+When adding a new topic, add a new file under \texttt{scenes/}, keep parameters as class attributes so that variants need no copy of the code, and keep generated media out of git.
+
+\section{Packaging}
+The workspace is a set of video sources, not an application, so it has no system package.

@@ -1,0 +1,31 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Making a Video}\label{ch:usage}
+\section{First Time}
+Install uv and the system packages Manim needs (a \LaTeX{} distribution, because formulas are typeset with it, and FFmpeg). Then, in the project folder:
+\begin{verbatim}
+cd educationEnglish
+uv sync
+\end{verbatim}
+This creates the private environment \texttt{.venv} and installs Manim.
+
+\section{Preview}
+A low-quality preview renders quickly:
+\begin{verbatim}
+uv run manim -ql scenes/fibonacci.py FibonacciSpiral
+\end{verbatim}
+Add \texttt{-p} to open the video when it is ready.
+
+\section{Final Quality}
+The script \texttt{render.sh} renders one or more scenes in parallel, one process per scene up to the number of processors:
+\begin{verbatim}
+./render.sh h scenes/fibonacci.py FibonacciSpiral FibonacciShort
+\end{verbatim}
+The first argument is the quality: \texttt{l} (480p15), \texttt{m} (720p30), \texttt{h} (1080p60), or \texttt{k} (4K60). The videos are written below \texttt{media/videos/fibonacci/<resolution>/}, for example \texttt{1080p60}.
+
+\section{Making Your Own Variant}
+Create a new class in \texttt{scenes/fibonacci.py} (or another file) that inherits from \texttt{FibonacciSpiral} and changes the class attributes (Table~\ref{tab:params}). Render it by its class name.
+\begin{verbatim}
+class FibonacciLong(FibonacciSpiral):
+    terms = 12
+    title_text = "Twelve Terms"
+\end{verbatim}

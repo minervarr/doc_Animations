@@ -1,0 +1,28 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\DocumentMetadata{lang=en, pdfstandard=ua-2, tagging=on}
+\documentclass[mode=long,lang=en]{apa7x}
+\addbibresource{refs.bib}
+
+\title{animations Manual}
+\author{The animations Project}
+\affiliation{minervarr}
+\documenttype{Software Manual}
+\submissionnote{Documentation of 2026-12-19}
+\duedate{2026-12-19}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The animations workspace holds Manim Community Edition projects that render short educational videos. Its first project draws a parametrized Fibonacci golden spiral. This manual explains what the workspace contains, how to set up and render a video at preview and final quality, how the spiral scene is built, how to make variants by changing class attributes, and how the sources are kept apart from generated media.
+\end{abstract}
+\tableofcontents
+
+\include{chapters/01-overview}
+\include{chapters/02-usage}
+\include{chapters/03-architecture}
+\include{chapters/04-reference}
+\include{chapters/05-development}
+\include{chapters/06-changelog}
+
+\printreferences
+\end{document}

@@ -1,0 +1,8 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Overview}\label{ch:overview}
+The animations workspace produces short explanatory videos with Manim Community Edition \parencite{manim}, a Python library that draws mathematical animations from code. The workspace is meant to hold one project per series of videos. Today it contains one, \texttt{educationEnglish}, whose first video is a Fibonacci spiral: colored squares whose sides are consecutive Fibonacci numbers are added one by one, a quarter-circle arc is drawn in each, a camera follows the growth, and at the end the ratio of the last two terms is shown next to the golden ratio $\varphi$.
+
+Projects are managed with uv \parencite{uv}. The renderer is the Cairo (CPU) renderer, so no graphics card is involved. Python 3.12 or newer is required.
+
+\section{What Is Stored}
+Only the source is stored: the scene files, the project definition, the lock file, and a render script. Rendered videos, caches, and the virtual environment are generated, large, and ignored by git (\texttt{media/}, \texttt{.venv/}, \texttt{\_\_pycache\_\_/}).

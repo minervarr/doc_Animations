@@ -1,0 +1,21 @@
+% SPDX-License-Identifier: AGPL-3.0-or-later
+\chapter{Architecture}\label{ch:architecture}
+\section{Project Layout}
+\begin{description}
+  \item[\texttt{educationEnglish/pyproject.toml}, \texttt{uv.lock}, \texttt{.python-version}] Project definition: the single dependency is \texttt{manim>=0.22.1}; the lock file pins the full set.
+  \item[\texttt{educationEnglish/scenes/}] Scene modules, one file per topic.
+  \item[\texttt{educationEnglish/render.sh}] Parallel render helper.
+  \item[\texttt{educationEnglish/README.tex}] Short setup card of the project.
+\end{description}
+
+\section{The Fibonacci Scene}
+\texttt{FibonacciSpiral} is a \texttt{MovingCameraScene}, so the camera frame can be animated. Its method \texttt{construct} does the following.
+\begin{enumerate}
+  \item Show the title, then remove it.
+  \item Build the list of Fibonacci numbers with \texttt{terms} entries.
+  \item Ask \texttt{\_layout} for the position of each square. Square $i$ is attached to the bounding box of the previous ones, cycling right, up, left, and down; this is what makes the figure spiral.
+  \item For each square: create it with a color from the palette and a label with the number; create the arc with \texttt{\_arc}, a quarter circle whose center is the corner shared with the previous square; zoom the camera to contain everything so far.
+  \item Add updaters that scale the line widths with the camera frame so that lines keep the same thickness on screen while the camera zooms.
+  \item Make room under the spiral and write the ratio $F_{n+1}/F_n$ with the value of $\varphi$.
+\end{enumerate}
+The scene uses a dark background and a fixed palette that repeats when there are more squares than colors.
