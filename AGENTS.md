@@ -9,3 +9,5 @@ without history. Old path -> new location:
 
 Rules: always use `git_wrapper` instead of plain `git`; documentation is written in .tex files.
 Build the manual with: cd docs/manual && latexmk -lualatex main.tex
+
+Update 2026-12-26 (Minervarr refactor): render.sh moved to test_EnglishAnimations/render/render.sh; src_EnglishAnimations keeps the scenes, pyproject.toml, .python-version and uv.lock and has ESSENCE.tex. The render command is now: test_EnglishAnimations/render/render.sh h scenes/fibonacci.py FibonacciSpiral

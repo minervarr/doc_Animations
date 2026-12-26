@@ -16,7 +16,7 @@ uv run manim -ql scenes/fibonacci.py FibonacciSpiral
 Add \texttt{-p} to open the video when it is ready.
 
 \section{Final Quality}
-The script \texttt{render.sh} renders one or more scenes in parallel, one process per scene up to the number of processors:
+The script \texttt{render.sh} (in \texttt{test\_EnglishAnimations/render/}; it enters the \texttt{educationEnglish} project of \texttt{src\_EnglishAnimations} by itself) renders one or more scenes in parallel, one process per scene up to the number of processors:
 \begin{verbatim}
 ./render.sh h scenes/fibonacci.py FibonacciSpiral FibonacciShort
 \end{verbatim}

@@ -10,7 +10,7 @@ renderer). Each subfolder is a self-contained `uv` project.
   `FibonacciShort`, an example variant.
 - Setup: `uv sync` inside `educationEnglish/` (Python 3.12+, `manim>=0.22.1`).
 - Preview: `uv run manim -ql scenes/fibonacci.py FibonacciSpiral`.
-- Final render: `./render.sh h scenes/fibonacci.py FibonacciSpiral` (`k` = 4K).
+- Final render: `test_EnglishAnimations/render/render.sh h scenes/fibonacci.py FibonacciSpiral` (`k` = 4K).
 - Rendered videos land in `media/`, which is git-ignored, as are `.venv/`.
 - Manual (APA, LaTeX): `docs/manual/` (build with `latexmk`).
 - No tests; nothing to build besides the videos.
